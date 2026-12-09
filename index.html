@@ -74,15 +74,12 @@ function dedupe(jobs) {
 }
 
 const API = "https://beep-hiring-task-production-53c02662.up.railway.app";
-const raw = fetch(`${API}/jobs`).then(r => r.json());
+const raw = fetch(`${API}/jobs`).then(r => r.json()).catch(e => { document.getElementById("grid").innerHTML = `<div class="empty">Failed to load jobs: ${e.message}</div>`; return []; });
 
 let allJobs = [];
 
 raw.then(data => {
-  allJobs = dedupe(data)
-    .filter(isFresher)
-    .map(j => ({...j, city: normalizeCity(j.city)}))
-    .sort((a, b) => b.posted_on.localeCompare(a.posted_on));
+  allJobs = data.sort((a, b) => b.posted_on.localeCompare(a.posted_on));
 
   const cities = [...new Set(allJobs.map(j => j.city))].sort();
   const sel = document.getElementById("city");
