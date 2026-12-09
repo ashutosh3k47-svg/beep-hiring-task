@@ -1,10 +1,14 @@
 from flask import Flask, jsonify, request
-from flask_cors import CORS
 from jobfeed.feed import load, search
 
 app = Flask(__name__)
-CORS(app)
 JOBS = load()
+
+@app.after_request
+def add_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    return response
 
 @app.route("/jobs")
 def jobs():
