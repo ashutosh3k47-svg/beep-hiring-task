@@ -12,4 +12,5 @@ def jobs():
     return jsonify(search(JOBS, city=city, role_contains=q, fresher_only=fresher_only))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    import os
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
