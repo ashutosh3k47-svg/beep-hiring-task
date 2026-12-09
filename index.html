@@ -73,7 +73,8 @@ function dedupe(jobs) {
   return out;
 }
 
-const raw = fetch("data/jobs.json").then(r => r.json());
+const API = "https://beep-hiring-task-production-53c02662.up.railway.app";
+const raw = fetch(`${API}/jobs`).then(r => r.json());
 
 let allJobs = [];
 
