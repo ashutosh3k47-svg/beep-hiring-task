@@ -6,7 +6,7 @@ Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `I
 ## Live URLs
 
 - **Frontend:** https://beep-hiring-task.netlify.app
-- **API:** https://beep-hiring-task-production-53c02662.up.railway.app/jobs?city=Pune&q=analyst
+- **API:** beep-hiring-task-production-53c02662.up.railway.app
 
 ## Run locally
 
